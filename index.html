@@ -12,7 +12,7 @@
     <style>
       body {
         font-family: "Inter", sans-serif;
-        background-color: #f7f3f0; /* Light cream background */
+        background-color: #f7f3f0;
       }
       .card {
         box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1),
@@ -30,7 +30,7 @@
       }
       .input-field {
         border: 1px solid #d1d5db;
-        padding: 0.6rem 0.5rem; /* Reduced padding for compact layout */
+        padding: 0.6rem 0.5rem;
         border-radius: 0.5rem;
         transition: all 0.2s;
       }
@@ -39,7 +39,6 @@
         outline: none;
         box-shadow: 0 0 0 3px rgba(180, 95, 6, 0.2);
       }
-      /* Style for the diamond input labels for smaller screens */
       .grid-3-label {
         font-size: 0.65rem;
       }
@@ -558,7 +557,7 @@
               <label
                 for="makingChargeRateHigh"
                 class="block text-xs font-medium text-gray-500 mb-1"
-                >Rate for Gold Weight $\le$ 2g (₹/gram)</label
+                >Rate for Gold Weight ≤ 2g (₹/gram)</label
               >
               <input
                 type="number"
@@ -574,7 +573,7 @@
               <label
                 for="makingChargeRateLow"
                 class="block text-xs font-medium text-gray-500 mb-1"
-                >Rate for Gold Weight $>$ 2g (₹/gram)</label
+                >Rate for Gold Weight > 2g (₹/gram)</label
               >
               <input
                 type="number"
@@ -613,7 +612,7 @@
               <label
                 for="diamondMarginSmall"
                 class="block text-xs font-medium text-gray-500 mb-1"
-                >Margin for Small Stones ($\lt$ 1.0ct / piece) (%)</label
+                >Margin for Small Stones (< 1.0ct / piece) (%)</label
               >
               <input
                 type="number"
@@ -630,7 +629,7 @@
               <label
                 for="diamondMarginLarge"
                 class="block text-xs font-medium text-gray-500 mb-1"
-                >Margin for Large Stones ($\ge$ 1.0ct / piece) (%)</label
+                >Margin for Large Stones (≥ 1.0ct / piece) (%)</label
               >
               <input
                 type="number"
@@ -730,6 +729,7 @@
           </div>
         </div>
       </div>
+
       <div
         class="mt-8 p-6 bg-yellow-50 rounded-xl border-4 border-dashed border-gray-200"
       >
@@ -817,6 +817,93 @@
       </p>
     </div>
 
+    <!-- Customer Quote Image Generator -->
+    <div class="card w-full max-w-4xl p-6 md:p-10 my-8">
+      <h1
+        class="text-3xl md:text-4xl font-extrabold text-[#b45f06] mb-6 text-center"
+      >
+        Customer Quote Generator
+      </h1>
+
+      <div class="space-y-4">
+        <div class="p-4 bg-blue-50 rounded-lg">
+          <label
+            for="customerName"
+            class="block text-sm font-medium text-gray-700 mb-2"
+            >Customer Name</label
+          >
+          <input
+            type="text"
+            id="customerName"
+            class="input-field w-full"
+            placeholder="Enter customer name"
+          />
+        </div>
+
+        <div class="p-4 bg-blue-50 rounded-lg">
+          <label
+            for="productDescription"
+            class="block text-sm font-medium text-gray-700 mb-2"
+            >Product Name</label
+          >
+          <input
+            type="text"
+            id="productDescription"
+            class="input-field w-full"
+            placeholder="e.g., Diamond Ring, Tennis Bracelet, etc."
+          />
+        </div>
+
+        <button
+          onclick="generateQuoteImage()"
+          class="w-full py-3 bg-[#b45f06] hover:bg-[#8b4705] text-white font-bold rounded-lg shadow-lg transition duration-150 ease-in-out flex items-center justify-center space-x-2"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+            ></path>
+          </svg>
+          <span>Generate Customer Quote Image</span>
+        </button>
+      </div>
+
+      <div id="quoteImageContainer" class="mt-8 hidden">
+        <canvas
+          id="quoteCanvas"
+          class="w-full border-4 border-gray-300 rounded-lg shadow-xl"
+        ></canvas>
+        <button
+          onclick="downloadQuoteImage()"
+          class="w-full mt-4 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg shadow-lg transition duration-150 ease-in-out flex items-center justify-center space-x-2"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+            ></path>
+          </svg>
+          <span>Download Quote Image</span>
+        </button>
+      </div>
+    </div>
+
     <script>
       // Utility function to safely parse inputs
       const getNum = (id) => parseFloat(document.getElementById(id).value) || 0;
@@ -827,19 +914,16 @@
       const GOLD_PURITY = {
         "24kt": 1.0,
         "18kt": 0.75,
-        "14kt": 14 / 24, // ~0.583333
-        "10kt": 10 / 24, // ~0.416667
+        "14kt": 14 / 24,
+        "10kt": 10 / 24,
         "9kt": 0.375,
       };
 
-      // Define Base Fixed Costs and IGI Charge
-      const BASE_FIXED_COSTS = 850; // 700 courier + 150 packaging
+      const BASE_FIXED_COSTS = 850;
       const IGI_CHARGE = 900;
-
       const GST_RATE = 0.03;
       const MAX_DIAMONDS = 5;
 
-      // State for tracking visible diamond rows
       let diamondCount = 1;
 
       function addDiamondRow() {
@@ -848,11 +932,9 @@
           const newRow = document.getElementById(`diamondRow${diamondCount}`);
           if (newRow) {
             newRow.classList.remove("hidden");
-            // Focus on the first input of the newly added row for better UX
             document.getElementById(`carat${diamondCount}`).focus();
           }
         }
-        // Hide the button when max is reached
         if (diamondCount === MAX_DIAMONDS) {
           document.getElementById("addDiamondButton").classList.add("hidden");
         }
@@ -860,31 +942,21 @@
       }
 
       function calculatePrice() {
-        // --- 1. Get Inputs (Gold) ---
         const currentGoldPrice = getNum("currentGoldPrice");
         const goldWeight = getNum("goldWeight");
-        // Get the selected karat from the dropdown
         const selectedKarat = document.getElementById("goldKaratSelect").value;
 
-        // --- 2. Gold Calculation ---
-        // Calculate the total 24kt value of the required weight
         const goldValue24kt = currentGoldPrice * goldWeight;
-
-        // Calculate price per gram for the selected karat
         const selectedKaratPricePerGram =
           currentGoldPrice * GOLD_PURITY[selectedKarat];
 
-        // Calculate all karat values based on the purity percentage
         const goldValues = {};
         for (const kt in GOLD_PURITY) {
-          // Formula: (24kt Price * Weight) * Purity Percentage
           goldValues[kt] = goldValue24kt * GOLD_PURITY[kt];
         }
 
-        // Use the value of the SELECTED karat for the total gold cost
         const totalGoldCost = goldValues[selectedKarat];
 
-        // Update Gold Output section
         document.getElementById("gold24ktValue").textContent =
           formatCurrency(goldValue24kt);
         document.getElementById("gold9ktValue").textContent = formatCurrency(
@@ -900,7 +972,6 @@
           goldValues["18kt"]
         );
 
-        // Update the display for the selected karat
         document.getElementById("selectedKaratDisplay").textContent =
           selectedKarat;
         document.getElementById("selectedKaratPricePerGram").textContent =
@@ -909,16 +980,14 @@
           selectedKarat;
         document.getElementById("totalGoldCost").textContent =
           formatCurrency(totalGoldCost);
-        // Also update the new customer summary gold karat display
         document.getElementById("customerKaratSummary").textContent =
           selectedKarat;
         document.getElementById("customerGoldCost").textContent =
           formatCurrency(totalGoldCost);
 
-        // --- 3. Making Charges Calculation (M) ---
-        const makingChargeRateHigh = getNum("makingChargeRateHigh"); // For <= 2g (Default 950)
-        const makingChargeRateLow = getNum("makingChargeRateLow"); // For > 2g (Default 700)
-        const makingChargeMarginPercent = getNum("makingChargeMargin") / 100; // Margin %
+        const makingChargeRateHigh = getNum("makingChargeRateHigh");
+        const makingChargeRateLow = getNum("makingChargeRateLow");
+        const makingChargeMarginPercent = getNum("makingChargeMargin") / 100;
 
         let makingChargeRate = 0;
         if (goldWeight > 2) {
@@ -927,29 +996,23 @@
           makingChargeRate = makingChargeRateHigh;
         }
 
-        // Base making charges (The cost based on weight and rate)
         const baseMakingCharges = goldWeight * makingChargeRate;
-
-        // Apply the profit margin: Base * (1 + Margin%)
         const totalMakingCharges =
           baseMakingCharges * (1 + makingChargeMarginPercent);
 
         document.getElementById("totalMakingCharges").textContent =
           formatCurrency(totalMakingCharges);
         document.getElementById("customerMakingCharges").textContent =
-          formatCurrency(totalMakingCharges); // Customer summary update
+          formatCurrency(totalMakingCharges);
 
-        // --- 4. Diamond Calculation (D) ---
-        const marginSmallPercent = getNum("diamondMarginSmall") / 100; // e.g., 50% -> 0.50
-        const marginLargePercent = getNum("diamondMarginLarge") / 100; // e.g., 80% -> 0.80
+        const marginSmallPercent = getNum("diamondMarginSmall") / 100;
+        const marginLargePercent = getNum("diamondMarginLarge") / 100;
 
         let totalCarats = 0;
         let totalBaseDiamondValue = 0;
-        let finalDiamondPrice = 0; // Diamond price incl. margin
+        let finalDiamondPrice = 0;
 
-        // Loop up to the current diamondCount
         for (let i = 1; i <= diamondCount; i++) {
-          // We use getNum, which returns 0 if the field is empty, which is safe.
           const carat = getNum(`carat${i}`);
           const pricePerCarat = getNum(`price${i}`);
           const numDiamonds = getNum(`qty${i}`);
@@ -961,7 +1024,6 @@
             const baseDiamondValueRow = totalCaratsRow * pricePerCarat;
 
             let marginPercent = 0;
-            // Apply profit margin based on individual carat weight using new inputs
             if (carat >= 1) {
               marginPercent = marginLargePercent;
             } else if (carat > 0) {
@@ -971,21 +1033,17 @@
             const profitMarginValueRow = baseDiamondValueRow * marginPercent;
             finalDiamondPriceRow = baseDiamondValueRow + profitMarginValueRow;
 
-            // Accumulate totals
             totalCarats += totalCaratsRow;
             totalBaseDiamondValue += baseDiamondValueRow;
             finalDiamondPrice += finalDiamondPriceRow;
 
-            // Update row specific output
             document.getElementById(`cost${i}`).textContent =
               formatCurrency(finalDiamondPriceRow);
           } else {
-            // Clear output if no valid input
             document.getElementById(`cost${i}`).textContent = "0.00";
           }
         }
 
-        // Update overall Diamond Output section (Internal)
         document.getElementById("totalCarats").textContent =
           totalCarats.toFixed(2);
         document.getElementById("totalBaseDiamondValue").textContent =
@@ -994,57 +1052,42 @@
           formatCurrency(finalDiamondPrice);
         document.getElementById("totalDiamondCost").textContent =
           formatCurrency(finalDiamondPrice);
-
-        // Update Customer Diamond Output section
         document.getElementById("customerBaseDiamondCost").textContent =
           formatCurrency(totalBaseDiamondValue);
 
-        // --- 5. Final Totals ---
-
-        // --- Fixed Costs Logic (Base + Conditional IGI) ---
         let igiApplied = 0;
         let fixedCostBreakdownHTML = `<li>Base (Courier + Pkg): ₹${formatCurrency(
           BASE_FIXED_COSTS
         )}</li>`;
 
-        // Apply IGI if total carats is less than 1.0ct AND there are diamonds
         if (totalCarats < 1 && totalCarats > 0) {
           igiApplied = IGI_CHARGE;
-          fixedCostBreakdownHTML += `<li class="text-green-600 font-semibold">IGI Certification (Carat $< 1.0$): ₹${formatCurrency(
+          fixedCostBreakdownHTML += `<li class="text-green-600 font-semibold">IGI Certification (Carat < 1.0): ₹${formatCurrency(
             IGI_CHARGE
           )}</li>`;
         } else if (totalCarats >= 1) {
-          fixedCostBreakdownHTML += `<li class="text-red-500 italic">IGI Not Applied (Carat $\ge 1.0$)</li>`;
+          fixedCostBreakdownHTML += `<li class="text-red-500 italic">IGI Not Applied (Carat ≥ 1.0)</li>`;
         } else {
           fixedCostBreakdownHTML += `<li>IGI Not Applicable (No Diamonds)</li>`;
         }
 
         const totalFixedCost = BASE_FIXED_COSTS + igiApplied;
 
-        // Update Fixed Cost Summary (Internal)
         document.getElementById("fixedCostBreakdown").innerHTML =
           fixedCostBreakdownHTML;
         document.getElementById("totalFixedCost").textContent =
           formatCurrency(totalFixedCost);
-
-        // Update Fixed Cost Summary (Customer)
         document.getElementById("customerFixedCost").textContent =
           formatCurrency(totalFixedCost);
 
-        // Subtotal = Gold + Diamond + Making Charges + Total Fixed Costs
         const subtotalBeforeGST =
           totalGoldCost +
           finalDiamondPrice +
           totalMakingCharges +
           totalFixedCost;
-
-        // GST (3%)
         const gstValue = subtotalBeforeGST * GST_RATE;
-
-        // Final Total
         const finalTotalPrice = subtotalBeforeGST + gstValue;
 
-        // --- 6. Update Final Summary Output (Internal/Detailed) ---
         document.getElementById("subtotalBeforeGST").textContent =
           formatCurrency(subtotalBeforeGST);
         document.getElementById("gstValue").textContent =
@@ -1052,12 +1095,6 @@
         document.getElementById("finalTotalPrice").textContent =
           formatCurrency(finalTotalPrice);
 
-        // --- 7. Update Customer Final Summary Output ---
-        // Customer Subtotal: Gold + Base Diamond Value + Making Charges + Fixed Costs (no Diamond margin added here)
-        // NOTE: The margin is built into the final total price. To maintain the correct final price, we must use the 'totalDiamondCost' (which includes margin) for the final customer total calculation.
-        // For the customer display *breakdown*, we use Base Diamond Value, but the GST and Final Price must be the same as the detailed view.
-
-        // We use the *same* final calculated subtotal and GST for the customer quote to ensure the final price is accurate.
         document.getElementById("customerSubtotalBeforeGST").textContent =
           formatCurrency(subtotalBeforeGST);
         document.getElementById("customerGstValue").textContent =
@@ -1066,15 +1103,277 @@
           formatCurrency(finalTotalPrice);
       }
 
-      // Run calculation on load to show initial values
       window.onload = function () {
-        // Set initial value for 14kt in the dropdown, as it was missing from HTML
         const selectElement = document.getElementById("goldKaratSelect");
         if (selectElement.value === "") {
           selectElement.value = "14kt";
         }
         calculatePrice();
       };
+
+      function generateQuoteImage() {
+        const canvas = document.getElementById("quoteCanvas");
+        const ctx = canvas.getContext("2d");
+
+        // Canvas setup
+        canvas.width = 1200;
+        canvas.height = 1400;
+
+        // Fetch inputs
+        const customerName =
+          document.getElementById("customerName").value || "Valued Customer";
+        const productDesc =
+          document.getElementById("productDescription").value ||
+          "Custom Jewelry";
+        const selectedKarat = document.getElementById("goldKaratSelect").value;
+        const goldCost = parseFloat(
+          document.getElementById("totalGoldCost").textContent.replace(/,/g, "")
+        );
+        const baseDiamondCost = parseFloat(
+          document
+            .getElementById("customerBaseDiamondCost")
+            .textContent.replace(/,/g, "")
+        );
+        const totalFixedCost = parseFloat(
+          document
+            .getElementById("customerFixedCost")
+            .textContent.replace(/,/g, "")
+        );
+        const makingCharges = parseFloat(
+          document
+            .getElementById("customerMakingCharges")
+            .textContent.replace(/,/g, "")
+        );
+        const subtotal = parseFloat(
+          document
+            .getElementById("customerSubtotalBeforeGST")
+            .textContent.replace(/,/g, "")
+        );
+        const gst = parseFloat(
+          document
+            .getElementById("customerGstValue")
+            .textContent.replace(/,/g, "")
+        );
+        const finalPrice = parseFloat(
+          document
+            .getElementById("customerFinalTotalPrice")
+            .textContent.replace(/,/g, "")
+        );
+        const goldWeight = getNum("goldWeight");
+        const totalCarats = parseFloat(
+          document.getElementById("totalCarats").textContent
+        );
+
+        // 🎨 Background (dark navy)
+        ctx.fillStyle = "#0a1833";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Inner padding area (slightly lighter navy)
+        ctx.fillStyle = "#13294b";
+        ctx.fillRect(50, 50, canvas.width - 100, canvas.height - 100);
+
+        // Typography setup
+        const fontBase = "600 28px 'Inter', 'Helvetica Neue', sans-serif";
+        const fontBold = "700 42px 'Inter', 'Helvetica Neue', sans-serif";
+        const fontHeading = "700 60px 'Inter', 'Helvetica Neue', sans-serif";
+
+        // Title section
+        ctx.fillStyle = "#ffffff";
+        ctx.font = fontHeading;
+        ctx.textAlign = "center";
+        ctx.fillText("JEWELRY QUOTATION", canvas.width / 2, 130);
+
+        ctx.font = "400 26px 'Inter', sans-serif";
+        ctx.fillStyle = "#a8b2d1";
+        ctx.fillText(
+          new Date().toLocaleDateString("en-IN", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          }),
+          canvas.width / 2,
+          180
+        );
+
+        // Customer info
+        let yPos = 260;
+        ctx.textAlign = "left";
+        ctx.font = "500 32px 'Inter', sans-serif";
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText("Customer", 100, yPos);
+        ctx.font = "300 28px 'Inter', sans-serif";
+        ctx.fillStyle = "#a8b2d1";
+        ctx.fillText(customerName, 280, yPos);
+
+        yPos += 50;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "500 32px 'Inter', sans-serif";
+        ctx.fillText("Product", 100, yPos);
+        ctx.font = "300 28px 'Inter', sans-serif";
+        ctx.fillStyle = "#a8b2d1";
+        ctx.fillText(productDesc, 280, yPos);
+
+        // Divider line
+        yPos += 60;
+        ctx.strokeStyle = "#ffffff33";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(100, yPos);
+        ctx.lineTo(canvas.width - 100, yPos);
+        ctx.stroke();
+
+        // Price breakdown header
+        yPos += 80;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = fontBold;
+        ctx.fillText("PRICE BREAKDOWN", 100, yPos);
+
+        const sections = [
+          {
+            title: "Gold Value",
+            subtitle: `(${selectedKarat}, ${goldWeight.toFixed(2)}g)`,
+            value: goldCost,
+          },
+          {
+            title: "Diamond Value",
+            subtitle: `(${totalCarats.toFixed(2)} carats)`,
+            value: baseDiamondCost + totalFixedCost,
+            subItems: [
+              {
+                name: "Base Diamond Cost",
+                value: baseDiamondCost + totalFixedCost,
+              },
+            ],
+          },
+          {
+            title: "Making Charges",
+            subtitle: "Making Charges",
+            value: makingCharges,
+          },
+        ];
+
+        yPos += 70;
+        ctx.textAlign = "left";
+
+        // Draw all sections
+        sections.forEach((sec) => {
+          ctx.fillStyle = "#ffffff";
+          ctx.font = fontBase;
+          ctx.fillText(sec.title, 100, yPos);
+          ctx.textAlign = "right";
+          ctx.fillText(
+            "₹" + formatCurrency(sec.value),
+            canvas.width - 100,
+            yPos
+          );
+
+          if (sec.subtitle) {
+            ctx.textAlign = "left";
+            ctx.font = "300 24px 'Inter', sans-serif";
+            ctx.fillStyle = "#a8b2d1";
+            ctx.fillText(sec.subtitle, 100, yPos + 35);
+          }
+
+          if (sec.subItems) {
+            let subY = yPos + 60;
+            ctx.font = "400 24px 'Inter', sans-serif";
+            sec.subItems.forEach((s) => {
+              ctx.fillStyle = "#a8b2d1";
+              ctx.textAlign = "left";
+              ctx.fillText("• " + s.name, 140, subY);
+              ctx.textAlign = "right";
+              ctx.fillText(
+                "₹" + formatCurrency(s.value),
+                canvas.width - 100,
+                subY
+              );
+              subY += 30;
+            });
+            yPos = subY + 40;
+          } else {
+            yPos += 90;
+          }
+
+          // subtle divider
+          ctx.strokeStyle = "#ffffff1a";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(100, yPos);
+          ctx.lineTo(canvas.width - 100, yPos);
+          ctx.stroke();
+
+          yPos += 60;
+        });
+
+        // Subtotal
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "600 34px 'Inter', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("Subtotal (Before GST)", 100, yPos);
+        ctx.textAlign = "right";
+        ctx.fillText("₹" + formatCurrency(subtotal), canvas.width - 100, yPos);
+
+        // GST
+        yPos += 60;
+        ctx.fillStyle = "#a8b2d1";
+        ctx.font = "500 28px 'Inter', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("GST (3%)", 100, yPos);
+        ctx.textAlign = "right";
+        ctx.fillText("₹" + formatCurrency(gst), canvas.width - 100, yPos);
+
+        // Total Price Block
+        yPos += 100;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(100, yPos, canvas.width - 200, 100);
+        ctx.fillStyle = "#0a1833";
+        ctx.font = "700 44px 'Inter', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("TOTAL", 130, yPos + 65);
+        ctx.textAlign = "right";
+        ctx.fillText(
+          "₹" + formatCurrency(finalPrice),
+          canvas.width - 130,
+          yPos + 65
+        );
+
+        // Footer
+        yPos += 160;
+        ctx.fillStyle = "#a8b2d1";
+        ctx.font = "italic 22px 'Inter', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(
+          "Thank you for choosing our jewelry.",
+          canvas.width / 2,
+          yPos
+        );
+
+        yPos += 35;
+        ctx.font = "400 20px 'Inter', sans-serif";
+        ctx.fillText("Quotation valid for 7 days", canvas.width / 2, yPos);
+
+        document
+          .getElementById("quoteImageContainer")
+          .classList.remove("hidden");
+      }
+
+      function downloadQuoteImage() {
+        const canvas = document.getElementById("quoteCanvas");
+        const customerName =
+          document.getElementById("customerName").value || "Customer";
+        const filename = `Quote_${customerName.replace(/\s+/g, "_")}_${
+          new Date().toISOString().split("T")[0]
+        }.png`;
+
+        canvas.toBlob(function (blob) {
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.download = filename;
+          link.href = url;
+          link.click();
+          URL.revokeObjectURL(url);
+        });
+      }
     </script>
   </body>
 </html>
